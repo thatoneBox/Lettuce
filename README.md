@@ -53,17 +53,18 @@ Lettuce can be hosted anywhere that serves static files.
 
 ## 🛠️ Configuration
 
-The app uses Supabase for authentication, realtime messaging, profiles, presence, and file storage. Its client configuration and application logic live inside `index.html`.
+The app is designed to use Appwrite for authentication, realtime messaging, profiles, presence, and file storage. Its browser configuration and application logic live inside `index.html`.
 
-Before using Supabase-backed features in your own deployment:
+Before using Appwrite-backed features in your own deployment:
 
-- Create a Supabase project.
-- Configure authentication and the required database tables.
-- Create the storage bucket for profile and message images.
-- Update the Supabase URL and public API key in `index.html`.
-- Keep only publishable keys in browser-side configuration.
+- Create an Appwrite project.
+- Add the deployed site as a web platform.
+- Configure authentication and the required database collections and attributes.
+- Create a storage bucket for profile and message images.
+- Add Appwrite collection, database, and bucket IDs to `index.html`.
+- Configure collection permissions and storage permissions so users only receive the access they need.
 
-> Supabase **service-role keys, database passwords, and other secrets must never be placed in `index.html`**.
+> Only Appwrite's browser-safe project configuration belongs in `index.html`. Keep API keys, database credentials, and server secrets on the server or in Appwrite's secured environment settings.
 
 ## 📁 Project structure
 
